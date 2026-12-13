@@ -7,8 +7,8 @@ import { sse, fetchRetry } from './sse.js';
 export function openaiProvider({ apiKey = '', baseUrl, name = 'openai', defaultModel = 'gpt-4o-mini' }) {
   return {
     name, defaultModel,
-    async chat({ model, system, messages, tools = [], maxTokens = 4096, onText, signal }) {
-      const body = { model, stream: true, max_tokens: maxTokens, messages: toOpenAI(system, messages), stream_options: { include_usage: true } };
+    async chat({ model, system, messages, tools = [], maxTokens = 4096, temperature = 0.3, onText, signal }) {
+      const body = { model, stream: true, max_tokens: maxTokens, temperature, messages: toOpenAI(system, messages), stream_options: { include_usage: true } };
       if (tools.length) body.tools = tools.map((t) => ({ type: 'function', function: { name: t.name, description: t.description, parameters: t.schema } }));
       const headers = { 'content-type': 'application/json' };
       if (apiKey) headers.authorization = `Bearer ${apiKey}`;

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- "J" with a spark -->
+    <path android:fillColor="#FFFFFF" android:pathData="M60,26h10v34c0,10 -7,17 -17,17c-8,0 -14,-4 -16,-11l9,-4c1,3 3,5 7,5c4,0 7,-3 7,-8z" />
+    <path android:fillColor="#99F6E4" android:pathData="M72,24l2.4,6.6l6.6,2.4l-6.6,2.4l-2.4,6.6l-2.4,-6.6l-6.6,-2.4l6.6,-2.4z" />
+</vector>

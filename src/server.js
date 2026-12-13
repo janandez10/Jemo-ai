@@ -13,6 +13,9 @@ const MAX_BODY = 12_000_000; // chat with a few images
 export async function createServer(jemo, token) {
   const approvals = new Map(); // id -> resolve
   const hits = new Map();
+  const fails = new Map();
+  // Behind a reverse proxy (Render, Cloudflare…) set TRUST_PROXY=true so limits apply per real client, not per proxy.
+  const ipOf = (req) => (process.env.TRUST_PROXY === 'true' && String(req.headers['x-forwarded-for'] || '').split(',')[0].trim()) || req.socket.remoteAddress;
 
   const ok = (given) => {
     if (!given) return false;
@@ -40,9 +43,14 @@ export async function createServer(jemo, token) {
       }
       if (url.pathname === '/health') return json(res, 200, { ok: true });
       if (!url.pathname.startsWith('/api/')) return json(res, 404, { error: 'Not found' });
-      if (limited(req.socket.remoteAddress)) return json(res, 429, { error: 'Too many requests' });
+      if (limited(ipOf(req))) return json(res, 429, { error: 'Too many requests' });
+      if ((fails.get(ipOf(req)) || []).filter((t) => Date.now() - t < 600000).length > 10) return json(res, 429, { error: 'Too many failed attempts — wait 10 minutes' });
       const given = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
-      if (!ok(given)) return json(res, 401, { error: 'Unauthorized' });
+      if (!ok(given)) {
+        const ip = ipOf(req), now = Date.now();
+        const f = (fails.get(ip) || []).filter((t) => now - t < 600000); f.push(now); fails.set(ip, f);
+        return json(res, f.length > 10 ? 429 : 401, { error: f.length > 10 ? 'Too many failed attempts — wait 10 minutes' : 'Unauthorized' });
+      }
       const p = url.pathname, m = req.method;
 
       if (p === '/api/info' && m === 'GET') return json(res, 200, { name: config.name, owner: config.owner, provider: jemo.provider.name, model: jemo.model, shell: config.allowShell });

@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: jemo-ai
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: node --no-warnings src/server.js
+    healthCheckPath: /health
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: HOST, value: "0.0.0.0" }
+      - { key: TRUST_PROXY, value: "true" }
+      - { key: JEMO_PROVIDER, value: auto }
+      - { key: JEMO_TOKEN, sync: false }
+      - { key: GEMINI_API_KEY, sync: false }
+      - { key: GROQ_API_KEY, sync: false }

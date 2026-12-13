@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="jemo_bg">#0d1014</color>
+    <color name="ic_launcher_background">#0f766e</color>
+    <style name="Theme.Jemo" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/jemo_bg</item>
+        <item name="android:statusBarColor">@color/jemo_bg</item>
+        <item name="android:navigationBarColor">@color/jemo_bg</item>
+        <item name="android:colorAccent">#2dd4bf</item>
+    </style>
+</resources>

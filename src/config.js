@@ -14,7 +14,13 @@ const env = (k, d = '') => process.env[k] ?? d;
 const bool = (k) => /^(1|true|yes|on)$/i.test(env(k));
 
 export const config = {
-  provider: env('JEMO_PROVIDER', 'ollama'),
+  provider: env('JEMO_PROVIDER', 'auto'),
+  geminiKey: env('GEMINI_API_KEY'),
+  groqKey: env('GROQ_API_KEY'),
+  openrouterKey: env('OPENROUTER_API_KEY'),
+  braveKey: env('BRAVE_API_KEY'),
+  tavilyKey: env('TAVILY_API_KEY'),
+  searxngUrl: env('SEARXNG_URL'),
   model: env('JEMO_MODEL', ''),
   anthropicKey: env('ANTHROPIC_API_KEY'),
   openaiKey: env('OPENAI_API_KEY'),
