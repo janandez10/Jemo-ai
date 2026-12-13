@@ -1,0 +1,15 @@
+{
+  "name": "jemo-ai",
+  "version": "1.0.0",
+  "description": "Jemo AI — a private, self-hosted AI agent platform by Jan Tech. Multi-model, tools, connectors (MCP/GitHub/Slack/REST/Telegram), memory, skills, sub-agents, scheduler.",
+  "type": "module",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": { "node": ">=22.5" },
+  "bin": { "jemo": "src/cli.js" },
+  "scripts": {
+    "start": "node --no-warnings src/server.js",
+    "cli": "node --no-warnings src/cli.js",
+    "test": "node --no-warnings --test \"test/*.test.js\""
+  }
+}

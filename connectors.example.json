@@ -1,0 +1,17 @@
+{
+  "mcp": {
+    "filesystem": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "./workspace"], "trusted": false },
+    "playwright": { "command": "npx", "args": ["-y", "@playwright/mcp@latest"] },
+    "remote-example": { "url": "https://example.com/mcp", "headers": { "Authorization": "Bearer YOUR_TOKEN" } }
+  },
+  "rest": {
+    "weather": {
+      "baseUrl": "https://api.open-meteo.com/v1",
+      "endpoints": [{
+        "name": "forecast", "method": "GET", "path": "/forecast",
+        "description": "Weather forecast for a latitude/longitude",
+        "params": { "latitude": { "type": "number", "in": "query", "required": true }, "longitude": { "type": "number", "in": "query", "required": true }, "current_weather": { "type": "string", "in": "query" } }
+      }]
+    }
+  }
+}
